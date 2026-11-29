@@ -16,6 +16,14 @@
     /* 버튼 눌림(pressed) 상태 */
     --inset-shadow-pressed: inset 0 2px 4px 0 rgb(15 23 42 / 0.32);
 
+    /* 그림자 (Figma Modal_web · ConfirmModal · Toast_web) */
+    --shadow-modal: 0 20px 25px -5px rgb(15 23 42 / 0.15), 0 8px 10px -6px rgb(15 23 42 / 0.1);
+    --shadow-alert: 0 8px 24px 0 rgb(15 23 42 / 0.16);
+    --shadow-toast: 0 4px 6px -1px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
+    --shadow-toast-hover: 0 10px 15px -3px rgb(37 99 235 / 0.1);
+    --shadow-toast-emphasis: 0 10px 15px -3px rgb(37 99 235 / 0.25), 0 4px 6px -4px rgb(37 99 235 / 0.15);
+    --shadow-toast-emphasis-hover: 0 14px 20px -3px rgb(37 99 235 / 0.35);
+
     --color-primary-50: #e9effd;
     --color-primary-300: #7ca1f3;
     --color-primary-500: #2563eb;
@@ -34,6 +42,8 @@
     --color-danger-600: #ab2227;
 
     --color-warning-50: #fffbeb;
+    --color-warning-300: #f5db75;
+    --color-warning-500: #f59e0b;
     --color-warning-700: #d97706;
 
     --color-neutral-*: initial;
@@ -82,12 +92,12 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    /* 시안: 버튼·필터 8px(rounded-lg), 체크박스·배지 4px(rounded-sm) */
+    /* 시안: 버튼·필터·토스트 8px(rounded-lg), 체크박스·배지 4px(rounded-sm), 모달 16px(rounded-2xl) */
     --radius-sm: calc(var(--radius) * 0.5);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-2xl: calc(var(--radius) * 2);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
 }
