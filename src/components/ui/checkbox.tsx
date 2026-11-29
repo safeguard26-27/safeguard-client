@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cn } from "cn"
 import { Checkbox as CheckboxPrimitive } from "radix-ui"
-import { CheckIcon, MinusIcon } from "lucide-react"
+import { CheckIcon, MinusIcon } from "@phosphor-icons/react"
 
 /*
  * shadcn Checkbox를 Figma "Checkbox-Web" 시안에 맞춘 것.
@@ -29,8 +29,8 @@ function Checkbox({
         data-slot="checkbox-indicator"
         className="grid place-content-center text-current transition-none group-data-[size=default]/checkbox:[&>svg]:size-3.5 group-data-[size=lg]/checkbox:[&>svg]:size-4"
       >
-        <CheckIcon className="group-data-[state=indeterminate]/checkbox:hidden" />
-        <MinusIcon className="hidden group-data-[state=indeterminate]/checkbox:block" />
+        <CheckIcon weight="bold" className="group-data-[state=indeterminate]/checkbox:hidden" />
+        <MinusIcon weight="bold" className="hidden group-data-[state=indeterminate]/checkbox:block" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
