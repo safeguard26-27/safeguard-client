@@ -6,6 +6,45 @@
 /* 다크 모드는 아직 쓰지 않는다. dark: 클래스가 OS 설정을 따라가지 않도록 .dark 클래스 기준으로만 둔다 */
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * 팔레트 (Figma "Design System > Component 초안 > Color Palette(본)" 기준)
+ * 컴포넌트는 아래 :root의 시맨틱 토큰(bg-primary, text-muted-foreground 등)을 먼저 쓰고,
+ * 시맨틱 토큰이 없는 단계 색(hover 등)만 bg-primary-600 처럼 팔레트를 쓴다.
+ * neutral은 Tailwind 기본값을 지우고 시안 값만 둔다.
+ */
+@theme {
+    /* 버튼 눌림(pressed) 상태 */
+    --inset-shadow-pressed: inset 0 2px 4px 0 rgb(15 23 42 / 0.32);
+
+    --color-primary-50: #e9effd;
+    --color-primary-300: #7ca1f3;
+    --color-primary-500: #2563eb;
+    --color-primary-600: #1f54c8;
+    --color-primary-900: #0b1e47;
+
+    --color-secondary-50: #f6ffea;
+    --color-secondary-300: #c9fd81;
+    --color-secondary-500: #a5fc2d;
+    --color-secondary-600: #8cd626;
+    --color-secondary-900: #324c0e;
+
+    --color-danger-50: #fef2f2;
+    --color-danger-300: #e2a5a5;
+    --color-danger-500: #dc2626;
+    --color-danger-600: #ab2227;
+
+    --color-warning-50: #fffbeb;
+    --color-warning-700: #d97706;
+
+    --color-neutral-*: initial;
+    --color-neutral-50: #f8fafc;
+    --color-neutral-100: #e2e8f0;
+    --color-neutral-300: #cbd5e1;
+    --color-neutral-500: #64748b;
+    --color-neutral-700: #475569;
+    --color-neutral-900: #0f172a;
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;
@@ -26,6 +65,9 @@
     --color-input: var(--input);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-disabled: var(--disabled);
+    --color-disabled-foreground: var(--disabled-foreground);
     --color-accent-foreground: var(--accent-foreground);
     --color-accent: var(--accent);
     --color-muted-foreground: var(--muted-foreground);
@@ -40,7 +82,8 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
+    /* 시안: 버튼·필터 8px(rounded-lg), 체크박스·배지 4px(rounded-sm) */
+    --radius-sm: calc(var(--radius) * 0.5);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) * 1.4);
@@ -49,32 +92,35 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* 색상 토큰. TODO: 디자인 시안 확정 후 메인 컬러(--primary, --ring, --chart-*) 지정 */
+/* shadcn 시맨틱 토큰. 위 팔레트에 연결한다. TODO: 차트 색(--chart-*)은 차트 시안 확정 후 지정 */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --background: #ffffff;
+    --foreground: var(--color-neutral-900);
+    --card: #ffffff;
+    --card-foreground: var(--color-neutral-900);
+    --popover: #ffffff;
+    --popover-foreground: var(--color-neutral-900);
+    --primary: var(--color-primary-500);
+    --primary-foreground: var(--color-neutral-50);
+    --secondary: var(--color-secondary-500);
+    --secondary-foreground: var(--color-neutral-900);
+    --muted: var(--color-neutral-100);
+    --muted-foreground: var(--color-neutral-500);
+    --accent: var(--color-primary-50);
+    --accent-foreground: var(--color-primary-600);
+    --destructive: var(--color-danger-500);
+    --destructive-foreground: var(--color-neutral-50);
+    --disabled: var(--color-neutral-300);
+    --disabled-foreground: var(--color-neutral-500);
+    --border: var(--color-neutral-300);
+    --input: var(--color-neutral-300);
+    --ring: var(--color-primary-300);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
+    --radius: 0.5rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
