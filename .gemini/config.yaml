@@ -1,0 +1,19 @@
+# Gemini Code Assist PR 리뷰 설정
+# 스키마: https://developers.google.com/gemini-code-assist/docs/customize-gemini-behavior-github
+have_fun: false
+code_review:
+  disable: false
+  # MEDIUM 이상만 코멘트한다 (LOW는 사소한 스타일 지적이 많아 제외)
+  comment_severity_threshold: MEDIUM
+  max_review_comments: -1
+  pull_request_opened:
+    help: false
+    # PR을 열면 변경 요약과 리뷰를 자동으로 단다
+    summary: true
+    code_review: true
+    include_drafts: false
+# 리뷰할 필요가 없는 생성 파일·외부 코드
+ignore_patterns:
+  - "package-lock.json"
+  - "dist/**"
+  - "public/**"
