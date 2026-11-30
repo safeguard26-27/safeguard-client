@@ -16,13 +16,14 @@
     /* 버튼 눌림(pressed) 상태 */
     --inset-shadow-pressed: inset 0 2px 4px 0 rgb(15 23 42 / 0.32);
 
-    /* 그림자 (Figma Modal_web · ConfirmModal · Toast_web) */
+    /* 그림자 (Figma Modal_web · ConfirmModal · Toast_web · Summary-Web) */
     --shadow-modal: 0 20px 25px -5px rgb(15 23 42 / 0.15), 0 8px 10px -6px rgb(15 23 42 / 0.1);
     --shadow-alert: 0 8px 24px 0 rgb(15 23 42 / 0.16);
     --shadow-toast: 0 4px 6px -1px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
     --shadow-toast-hover: 0 10px 15px -3px rgb(37 99 235 / 0.1);
     --shadow-toast-emphasis: 0 10px 15px -3px rgb(37 99 235 / 0.25), 0 4px 6px -4px rgb(37 99 235 / 0.15);
     --shadow-toast-emphasis-hover: 0 14px 20px -3px rgb(37 99 235 / 0.35);
+    --shadow-summary: 0 1px 1.5px 0 rgb(15 23 42 / 0.08);
 
     --color-primary-50: #e9effd;
     --color-primary-300: #7ca1f3;
@@ -45,6 +46,7 @@
     --color-warning-300: #f5db75;
     --color-warning-500: #f59e0b;
     --color-warning-700: #d97706;
+    --color-warning-900: #b45309;
 
     --color-neutral-*: initial;
     --color-neutral-50: #f8fafc;
