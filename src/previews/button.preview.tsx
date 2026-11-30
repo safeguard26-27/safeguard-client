@@ -1,5 +1,5 @@
 // Figma "Button-Web" 시안과 같은 배치로 Button을 보여준다. (Vitrine 미리보기 전용)
-import { PlusIcon } from "lucide-react"
+import { PlusIcon } from "@phosphor-icons/react"
 
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"

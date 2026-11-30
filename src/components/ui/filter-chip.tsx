@@ -1,7 +1,7 @@
 import * as React from "react"
 import { type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
-import { CheckIcon, XIcon } from "lucide-react"
+import { CheckIcon, XIcon } from "@phosphor-icons/react"
 
 import { Toggle, toggleVariants } from "@/components/ui/toggle"
 
