@@ -1,12 +1,20 @@
-import { createBrowserRouter } from 'react-router-dom'
-import DashboardPage from '@/pages/DashboardPage'
+import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { RequireAuth } from './RequireAuth'
+import { webLoginRoute, webSignupRoute, webPageRoutes } from './webRoutes'
+import { appLoginRoute, appSignupRoute, appRoutes } from './appRoutes'
 
 export const router = createBrowserRouter([
+  webLoginRoute,
+  webSignupRoute,
+  appLoginRoute,
+  appSignupRoute,
   {
-    // 보호 대상 라우트는 RequireAuth 아래에 둔다.
     element: <RequireAuth />,
-    children: [{ path: '/', element: <DashboardPage /> }],
+    children: [
+      ...webPageRoutes,
+
+      ...appRoutes,
+    ],
   },
-  // TODO: /login 등 공개 라우트 추가
+  { path: '*', element: <Navigate to="/" replace /> },
 ])
