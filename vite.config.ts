@@ -21,7 +21,9 @@ export default defineConfig(({ mode }) => {
           name: 'Safeguard',
           short_name: 'Safeguard',
           display: 'standalone',
-          start_url: '/',
+          id: '/app/',
+          start_url: '/app/',
+          scope: '/app/',
           // TODO: 앱 아이콘 및 theme_color 확정 후 추가
         },
         workbox: {
